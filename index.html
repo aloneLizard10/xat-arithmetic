@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arithmetic (1,2,3) XAT Revision</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#5d6577;--bd:#d9dde8;--ac:#3b5bdb;--acb:#e8edff;--ok:#1f8a4c;--okb:#e3f5ea;--no:#c92a2a;--nob:#fdeaea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1e222d;--tx:#eceff6;--mu:#9aa3b8;--bd:#333a4a;--ac:#7b97ff;--acb:#25305a;--ok:#4cc380;--okb:#183526;--no:#ff7b7b;--nob:#3b1d1f}}
+:root[data-theme="dark"]{--bg:#14171f;--card:#1e222d;--tx:#eceff6;--mu:#9aa3b8;--bd:#333a4a;--ac:#7b97ff;--acb:#25305a;--ok:#4cc380;--okb:#183526;--no:#ff7b7b;--nob:#3b1d1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px}
+h1{font-size:1.4rem;margin:0 0 8px}
+.mu{color:var(--mu)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.2rem;padding:4px 12px;border-radius:999px;background:var(--acb);color:var(--ac)}
+.timer.low{background:var(--nob);color:var(--no)}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pal button{width:38px;height:38px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600;cursor:pointer}
+.pal button.ans{background:var(--acb);border-color:var(--ac);color:var(--ac)}
+.pal button.cur{outline:2px solid var(--ac);outline-offset:1px}
+.qt{font-size:1.05rem;margin:6px 0 16px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--ac)}
+.opt.sel{background:var(--acb);border-color:var(--ac)}
+.opt b{min-width:1.4em}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.btn{padding:10px 18px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.9rem;color:var(--mu);margin-top:10px;text-align:right}
+.score{font-size:2.4rem;font-weight:800;margin:4px 0}
+.rv.ok{border-left:5px solid var(--ok)}.rv.no{border-left:5px solid var(--no)}.rv.na{border-left:5px solid var(--mu)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px}
+.t-ok{background:var(--okb);color:var(--ok)}.t-no{background:var(--nob);color:var(--no)}
+.ro{display:flex;gap:10px;padding:9px 12px;margin-bottom:8px;border:1px solid var(--bd);border-radius:10px;flex-wrap:wrap;align-items:flex-start}
+.ro.c{background:var(--okb);border-color:var(--ok)}.ro.w{background:var(--nob);border-color:var(--no)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var TITLE="Arithmetic (1,2,3) XAT Revision",MINS=75,K="xat-arith-quiz-v1";
+var Q=[
+{q:"A positive real number is increased by 20%, then decreased by 25%, and then finally increased by 10%. This process is repeated 49 times. What can be said about the new number obtained?",o:["It is less than 45% of the original number.","It is between 45% and 55% of the original number.","It is between 55% and 65% of the original number.","It is between 65% and 75% of the original number.","It is greater than 75% of the original number."],a:2},
+{q:"Saavi can dig a pot in 10 days and Chavi can dig the same pot in 12 days. Pankaj plans to fill the pot to undo a bit of the work done by Saavi and Chavi. Saavi and Chavi started the work together and worked for 2 days. On the 3rd day, Pankaj joined them because of this Saavi and Chavi doubled their efficiency and all of them worked for 2 more days to complete the digging. Find how many days Pankaj alone can fill up the empty pot.",o:["20 days","22 days","24 days","26 days","30 days"],a:0},
+{q:"100 ml of alcohol is mixed with k ml of water. 60 ml of this alcohol-water mixture is added to 2k ml of another alcohol-water mixture whose alcohol concentration is 35%. If the percentage of water in the newly formed mixture is (2k – 4) %, then find the value of k.",o:["40","35","30","25","20"],a:4},
+{q:"Two trains A and B started from two stations P and Q at 4 a.m. and 9 a.m. respectively, moving towards each other. They meet at station R at 1 p.m. on the same day. After the two trains meet, train A reaches Q and train B reaches P at the same time. If the distance between the two stations is 800 km, then at what time train A reach station Q?",o:["5 P.M.","7 P.M.","9 P.M.","11 P.M.","Data Insufficient"],a:1},
+{q:"Abdul, Bimal, Charlie and Dilbar can finish a task in 10, 12, 15 and 18 days respectively. They can either choose to work or remain absent on a particular day. If 50 percent of the total work gets completed after 3 days, then, which of the following options is possible?",o:["Each of them worked for exactly 2 days.","Bimal and Dilbar worked for 1 day each, Charlie worked for 2 days and Abdul worked for all 3 days.","Abdul and Charlie worked for 2 days each, Dilbar worked for 1 day and Bimal worked for all 3 days.","Abdul and Dilbar worked for 2 days each, Charlie worked for 1 day and Bimal worked for all 3 days.","Abdul and Charlie worked for 1 day each, Bimal worked for 2 days and Dilbar worked for all 3 days."],a:4},
+{q:"A and B travel around a circular park at uniform speeds in opposite directions, starting from diametrically opposite points, at the same time. They meet each other for the first time after B has traveled 100 meters and meet for the second time at a distance of 60 meters from the point where A started. The circumference of the park in meters is?",o:["280","380","480","580","680"],a:2},
+{q:"Ashi, Harpu, and Kangki are assigned an assignment that consists of preparing a certain number of test papers, each of equal length, which they can complete in 15 days by working together. Their respective efficiencies of making test papers are in the ratio 1: 2: 3 and their respective wages per day are in the ratio 2: 3: 6. They start working together on the assignment under the constraint that no two of them can work on the same test paper. After the completion of x% of the work, one of them is withdrawn due to budget constraints. If x is an integer such that 23 < x < 58 and the number of days taken to complete x% of the work and that of total work are integers, find the number of days in which the work is completed at the optimal.",o:["24","22","19","18","16"],a:0},
+{q:"Find the compound interest (approximate value) when the sum of ₹ 25000 is compounded quarterly at the rate of 30% p.a. for one year.",o:["₹ 8380","₹ 8386","₹ 8390","₹ 8400","₹ 8411"],a:1},
+{q:"In a race of x km, Rajesh beats Ankit by 25 km and Sahil by 55 km. Also, Ankit beats Sahil by 40 km. Find x.",o:["50 Km","80 Km","100 Km","120 Km","None of these are correct"],a:2},
+{q:"X, Y, Z can do a piece of work in 10, 20 and 30 days respectively. X starts the work. On every third day X is assisted by Y and on every fourth day Z also join X and Y. This cycle of 4 days is repeated until the work gets finished. On which day they can finish the work?",o:["3rd day","5th day","7th day","4th day","8th day"],a:4},
+{q:"Three taps x, y, and z can fill a tank in 18 hours, 24 hours, and 36 hours respectively. x is opened first and y is opened after time ’t’ and z is opened after time ’2t’, measured from the time x was opened. If the time taken for the tank to fill up is 9/2 hours less than double the time that it would have taken had x, y, z simultaneously, what is the time in hours after which y was opened?",o:["4","19/4","24/5","2","9/2"],a:4},
+{q:"What is the profit percentage in selling a toy?\n\n1. The cost price of the toy is four times the discount and the discount are equal to 25% of the selling price.\n2. The marked price of the toy is 60% more than its cost price.",o:["Choose 1: If the question can be answered by I alone but cannot be answered by II alone.","Choose 2: If the question can be answered by II alone but cannot be answered by I alone.","Choose 3: If the question can be answered by using either statement alone.","Choose 4: If the question can be answered by using both the statements together but cannot be answered by using either statement alone.","Choose 5: If the question cannot be answered even by using both statements together."],a:0},
+{q:"The Maximum Retail Price (MRP) of a product is 55% above its manufacturing cost. The product is sold through a retailer, who earns 23% profit on his purchase price. What is the profit percentage (expressed in nearest integer) for the manufacturer who sells his product to the retailer? The retailer gives 10% discount on MRP.",o:["31%","22%","15%","13%","11%"],a:3},
+{q:"Three pipes are connected to an inverted cone, with its base at the top. Two inlet pipes, A and B, are connected to the top of the cone and can fill the empty in 8 hours and 12 hours, respectively. The outlet pipe C, connected to the bottom, can empty a filled cone in 4 hours. When the cone is completely filled with water, all three pipes are opened. Two of the three pipes remain open for 20 hours continuously and the third pipe remains open for a lesser time. As a result, the height of the water inside the cone comes down to 50%. Which of the following options would be possible?",o:["Pipe A was open for 19 hours.","Pipe A was open for 19 hours 30 minutes.","Pipe B was open for 19 hours 30 minutes.","Pipe C was open for 19 hours 50 minutes.","The situation is not possible"],a:2},
+{q:"A tank is completely filled with water. There are four pipes attached to the tank from which pipe A and pipe B are outlet pipes that can empty the tank in 10 hours and 30 hours respectively, working alone. Pipes C and D are inlet pipes and can fill the empty tank completely in 20 hours and 15 hours respectively, working alone. Pipe A is opened on Monday at 3 pm, at 5 pm pipe B is opened, at 6 pm pipe C is opened and pipe D is also opened at 7 pm. At what time the completely filled tank will be empty?",o:["7 pm, Tuesday","7 pm, Wednesday","6 am, Wednesday","8 pm, Wednesday","The tank will never be empty"],a:2}
+];
+var REF=["Arithmetic 1, Q1","Arithmetic 1, Q3","Arithmetic 1, Q4","Arithmetic 2, Q12","Arithmetic 2, Q20","Arithmetic 2, Q9","Arithmetic 2, Q3","Arithmetic 2, Q19","Arithmetic 3, Q1","Arithmetic 3, Q2","Arithmetic 3, Q12","Arithmetic 3, Q14","Arithmetic 3, Q6","Arithmetic 3, Q15","Arithmetic 3, Q13"];
+var N=Q.length,L="ABCDE",app=document.getElementById("app"),cur=0,tick=null;
+var S=load()||{ans:Q.map(function(){return -1}),start:null,done:false};
+function load(){try{var d=JSON.parse(localStorage.getItem(K));if(d&&d.ans&&d.ans.length===N)return d}catch(e){}return null}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function fmt(t){return esc(t).replace(/\n/g,"<br>")}
+function left(){return Math.max(0,MINS*60-Math.floor((Date.now()-S.start)/1000))}
+function clock(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function answered(){return S.ans.filter(function(a){return a>=0}).length}
+function show(){if(S.done)return results();if(!S.start)return intro();quiz();tickStart()}
+function intro(){
+app.innerHTML='<div class="card"><h1>'+TITLE+'</h1><p class="mu">'+N+' questions · '+MINS+' minutes</p><ul><li>You can move between questions and change answers any time.</li><li>No right or wrong is shown while you attempt.</li><li>You can submit only after attempting all '+N+' questions.</li><li>When the timer ends, the test submits automatically.</li></ul><button class="btn p" id="go">Start test</button></div>';
+document.getElementById("go").onclick=function(){S.start=Date.now();save();show()}}
+function quiz(){
+var q=Q[cur],pal="";
+for(var i=0;i<N;i++)pal+='<button data-i="'+i+'" class="'+(S.ans[i]>=0?"ans ":"")+(i===cur?"cur":"")+'">'+(i+1)+'</button>';
+var o="";q.o.forEach(function(t,i){o+='<button class="opt'+(S.ans[cur]===i?" sel":"")+'" data-o="'+i+'"><b>'+L[i]+'.</b><span>'+esc(t)+'</span></button>'});
+var all=answered()===N;
+app.innerHTML='<div class="card"><div class="bar"><strong>'+TITLE+'</strong><span class="timer" id="tm">'+clock(left())+'</span></div><div class="pal">'+pal+'</div><div class="mu" style="margin-top:8px;font-size:.9rem">'+answered()+' of '+N+' attempted</div></div>'+
+'<div class="card"><div class="mu">Question '+(cur+1)+' of '+N+'</div><div class="qt">'+fmt(q.q)+'</div>'+o+'<div class="nav"><button class="btn" id="pv"'+(cur===0?" disabled":"")+'>Previous</button>'+(cur<N-1?'<button class="btn p" id="nx">Next</button>':'<button class="btn p" id="sb"'+(all?"":" disabled")+'>Submit test</button>')+'</div>'+(cur===N-1&&!all?'<div class="note">Attempt all '+N+' questions to enable submit.</div>':'')+(cur<N-1&&all?'<div class="note">All attempted. Go to question '+N+' to submit.</div>':'')+'</div>';
+[].forEach.call(app.querySelectorAll(".pal button"),function(b){b.onclick=function(){cur=+b.dataset.i;quiz()}});
+[].forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){S.ans[cur]=+b.dataset.o;save();quiz()}});
+var pv=document.getElementById("pv");pv.onclick=function(){cur--;quiz()};
+var nx=document.getElementById("nx");if(nx)nx.onclick=function(){cur++;quiz()};
+var sb=document.getElementById("sb");if(sb)sb.onclick=function(){if(answered()===N)finish()}}
+function tickStart(){clearInterval(tick);tick=setInterval(function(){
+if(S.done){clearInterval(tick);return}
+var r=left(),el=document.getElementById("tm");
+if(el){el.textContent=clock(r);el.className="timer"+(r<=300?" low":"")}
+if(r<=0)finish()},1000)}
+function finish(){clearInterval(tick);S.done=true;save();results()}
+function results(){
+var sc=0;Q.forEach(function(q,i){if(S.ans[i]===q.a)sc++});
+var h='<div class="card"><h1>'+TITLE+'</h1><div class="mu">Your score</div><div class="score">'+sc+' / '+N+'</div><div class="mu">'+Math.round(sc/N*100)+'% · '+(N-answered())+' unattempted</div></div>';
+Q.forEach(function(q,i){
+var m=S.ans[i],st=m<0?"na":(m===q.a?"ok":"no");
+h+='<div class="card rv '+st+'"><div class="mu">Question '+(i+1)+(m<0?'<span class="tag t-no">Not attempted</span>':(st==="ok"?'<span class="tag t-ok">Correct</span>':'<span class="tag t-no">Incorrect</span>'))+'</div><div class="mu" style="font-size:.9rem">Revisit in: <strong>'+REF[i]+'</strong></div><div class="qt">'+fmt(q.q)+'</div>';
+q.o.forEach(function(t,j){
+var c=j===q.a?" c":(j===m?" w":""),tg="";
+if(j===m)tg+='<span class="tag '+(j===q.a?"t-ok":"t-no")+'">Your answer</span>';
+if(j===q.a)tg+='<span class="tag t-ok">Correct answer</span>';
+h+='<div class="ro'+c+'"><b>'+L[j]+'.</b><span style="flex:1">'+esc(t)+tg+'</span></div>'});
+h+='</div>'});
+app.innerHTML=h;window.scrollTo(0,0)}
+show();
+</script>
+</body>
+</html>
